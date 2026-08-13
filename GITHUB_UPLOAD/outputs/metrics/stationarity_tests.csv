@@ -1,0 +1,9 @@
+series,test,statistic,p_value,used_lag,n_obs,crit_5%,conclusion
+level,ADF,-4.445856092337934,0.0002460164192498545,37,8698,-2.8618723508056814,stationary
+level,KPSS,3.388626836057322,0.01,34,8736,0.463,non-stationary
+first difference,ADF,-21.617795168175505,0.0,37,8697,-2.86187238902655,stationary
+first difference,KPSS,0.03501771506427293,0.1,72,8735,0.463,stationary
+seasonal difference (24),ADF,-18.333389778878253,2.2534888076526638e-30,27,8684,-2.86187288669902,stationary
+seasonal difference (24),KPSS,0.06177273502105436,0.1,49,8712,0.463,stationary
+seasonal + first difference,ADF,-25.57293674157312,0.0,37,8673,-2.8618733089719837,stationary
+seasonal + first difference,KPSS,0.008060940540955004,0.1,54,8711,0.463,stationary

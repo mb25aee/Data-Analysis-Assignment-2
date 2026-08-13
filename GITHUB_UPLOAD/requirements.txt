@@ -1,0 +1,24 @@
+# Core analysis stack
+numpy>=1.26
+pandas>=2.0
+scipy>=1.11
+matplotlib>=3.8
+statsmodels>=0.14
+scikit-learn>=1.3
+joblib>=1.3
+
+# Feature-based model (Part 6)
+xgboost>=2.0
+
+# Time-series foundation model (Part 7)
+# torch installs a large wheel; on a CPU-only machine use
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.0
+chronos-forecasting>=1.4
+
+# Notebooks and testing
+jupyterlab>=4.0
+pytest>=7.4
+
+# Report generation (scripts/build_report.py)
+python-docx>=1.1

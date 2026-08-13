@@ -1,0 +1,186 @@
+{
+  "design": {
+    "target": "zone1",
+    "frequency": "hourly (mean of six 10-minute readings)",
+    "n_observations": 8736,
+    "sample_start": "2017-01-01 00:00:00",
+    "sample_end": "2017-12-30 23:00:00",
+    "train_size": 8400,
+    "test_size": 336,
+    "test_start": "2017-12-17 00:00:00",
+    "test_end": "2017-12-30 23:00:00",
+    "horizon_hours": 24,
+    "n_forecast_origins": 14,
+    "metrics": [
+      "MAE",
+      "RMSE",
+      "MASE",
+      "Bias",
+      "sMAPE"
+    ],
+    "mase_scaling": "in-sample daily seasonal naive MAE on the training set"
+  },
+  "raw_facts": {
+    "n_rows": "52416",
+    "n_columns": "8",
+    "start": "2017-01-01 00:00:00",
+    "end": "2017-12-30 23:50:00",
+    "duplicated_timestamps": "0",
+    "expected_rows_on_regular_grid": "52416",
+    "missing_intervals": "0",
+    "missing_cells": "0",
+    "target_min": "13895.6962",
+    "target_max": "52204.39512",
+    "target_mean": "32344.970563585928",
+    "target_median": "32265.92034",
+    "zone1_share_of_city": "0.45413732076539987"
+  },
+  "sarima": {
+    "order": "(5, 1, 6)",
+    "seasonal_order": "(0, 1, 1, 24)",
+    "AIC": 67890.20536372338,
+    "BIC": 67972.85888227937,
+    "log_likelihood": -33932.10268186169,
+    "n_parameters": 13
+  },
+  "sarima_residual_diagnostics": {
+    "mean": 9.168113324312168,
+    "std": 835.2577432654421,
+    "skew": -9.890691470790955,
+    "kurtosis": 350.5592831399022,
+    "ljung_box_lag24_stat": 126.21210516308545,
+    "ljung_box_lag24_pvalue": 7.490617617706005e-16,
+    "ljung_box_lag48_stat": 144.66303823702106,
+    "ljung_box_lag48_pvalue": 1.2624010030822117e-11
+  },
+  "strongest_benchmark": "seasonal_naive_weekly",
+  "foundation_model": "amazon/chronos-bolt-small",
+  "feature_model_kind": "xgboost",
+  "n_operational_features": 61,
+  "n_conditional_features": 68,
+  "seasonal_strength_daily": 0.9784185221913273,
+  "trend_strength": 0.3429317199876918,
+  "runtime_seconds": 2433.4,
+  "metrics": [
+    {
+      "model": "feature_model",
+      "MAE": 468.1148997321429,
+      "RMSE": 631.2297079690289,
+      "MASE": 0.36804076686151566,
+      "Bias": 41.39412201636907,
+      "sMAPE": 1.6076698156458964,
+      "n": 336,
+      "skill_vs_best_benchmark_%": 12.556488211894598
+    },
+    {
+      "model": "feature_model_conditional",
+      "MAE": 494.0343453106399,
+      "RMSE": 666.9416515307051,
+      "MASE": 0.3884191240400499,
+      "Bias": 79.58709192894347,
+      "sMAPE": 1.6994984432197613,
+      "n": 336,
+      "skill_vs_best_benchmark_%": 7.7147552393245045
+    },
+    {
+      "model": "foundation_model_covariates",
+      "MAE": 503.661248498752,
+      "RMSE": 655.9546271923319,
+      "MASE": 0.39598797697312627,
+      "Bias": -69.35890281724826,
+      "sMAPE": 1.7662785114582142,
+      "n": 336,
+      "skill_vs_best_benchmark_%": 5.916456952099896
+    },
+    {
+      "model": "foundation_model",
+      "MAE": 518.4847439329117,
+      "RMSE": 697.8902879271762,
+      "MASE": 0.40764248878267995,
+      "Bias": 142.02923060081847,
+      "sMAPE": 1.8118292977056478,
+      "n": 336,
+      "skill_vs_best_benchmark_%": 3.1474391351503206
+    },
+    {
+      "model": "seasonal_mean_hourofweek",
+      "MAE": 532.7370331770833,
+      "RMSE": 681.5323714384278,
+      "MASE": 0.41884790750778034,
+      "Bias": -203.46578643601174,
+      "sMAPE": 1.8484686582819783,
+      "n": 336,
+      "skill_vs_best_benchmark_%": 0.48512220560304853
+    },
+    {
+      "model": "seasonal_naive_weekly",
+      "MAE": 535.3340575644844,
+      "RMSE": 705.2359445748094,
+      "MASE": 0.4208897370834766,
+      "Bias": -5.289999340277637,
+      "sMAPE": 1.871468374793737,
+      "n": 336,
+      "skill_vs_best_benchmark_%": 0.0
+    },
+    {
+      "model": "seasonal_naive_daily",
+      "MAE": 1019.8231636954366,
+      "RMSE": 1586.8565441292628,
+      "MASE": 0.8018042139747624,
+      "Bias": 44.06119862599204,
+      "sMAPE": 3.604364658088416,
+      "n": 336,
+      "skill_vs_best_benchmark_%": -90.50220124890754
+    },
+    {
+      "model": "sarimax_exog",
+      "MAE": 1135.6920935458668,
+      "RMSE": 1491.125972198734,
+      "MASE": 0.8929025529124395,
+      "Bias": -34.10981400632212,
+      "sMAPE": 3.9643006234736613,
+      "n": 336,
+      "skill_vs_best_benchmark_%": -112.14643034532983
+    },
+    {
+      "model": "sarima",
+      "MAE": 1135.7314830581433,
+      "RMSE": 1491.1906825904616,
+      "MASE": 0.8929335216902179,
+      "Bias": -33.92588544824492,
+      "sMAPE": 3.964428231957991,
+      "n": 336,
+      "skill_vs_best_benchmark_%": -112.15378827664766
+    },
+    {
+      "model": "drift",
+      "MAE": 5398.892994470319,
+      "RMSE": 6306.807400418861,
+      "MASE": 4.244711542027603,
+      "Bias": 370.2630539859462,
+      "sMAPE": 18.659308171727858,
+      "n": 336,
+      "skill_vs_best_benchmark_%": -908.5091576337804
+    },
+    {
+      "model": "naive",
+      "MAE": 5398.989076036706,
+      "RMSE": 6306.896071878035,
+      "MASE": 4.244787083168025,
+      "Bias": 369.71754468750066,
+      "sMAPE": 18.65962764929336,
+      "n": 336,
+      "skill_vs_best_benchmark_%": -908.5271055982392
+    },
+    {
+      "model": "mean",
+      "MAE": 5860.900400965735,
+      "RMSE": 7009.795728812764,
+      "MASE": 4.607950482466305,
+      "Bias": 3205.4888143364856,
+      "sMAPE": 20.048735368211926,
+      "n": 336,
+      "skill_vs_best_benchmark_%": -994.8117942710476
+    }
+  ]
+}
